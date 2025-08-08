@@ -1,0 +1,7 @@
+[project]
+name = "restapi-flask-python-2025-udemy-course"
+version = "0.1.0"
+description = "REST APIs with Flask and Python in 2025"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["flask>=3.1.1"]
