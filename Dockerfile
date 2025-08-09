@@ -26,4 +26,6 @@ ENV PATH="/app/.venv/bin:$PATH"
 # Reset the entrypoint, don't invoke `uv`
 ENTRYPOINT []
 
-CMD ["flask", "--app", "app/app", "run", "--host", "0.0.0.0"]
+WORKDIR /app
+
+CMD ["flask", "--app", "app", "run", "--host", "0.0.0.0"]
