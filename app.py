@@ -8,6 +8,8 @@ from flask_jwt_extended import JWTManager
 from db import db
 import models
 
+from blocklist import BLOCKLIST
+
 from resources.item import blp as ItemBlueprint
 from resources.store import blp as StoreBlueprint
 from resources.tag import blp as TagBlueprint
@@ -41,6 +43,19 @@ def create_app(db_url=None):
         "JWT_SECRET_KEY", secrets.SystemRandom().getrandbits(128)
     )
     jwt = JWTManager(app)
+
+    @jwt.token_in_blocklist_loader
+    def check_if_token_in_blocklist(jwt_header, jwt_paylod):
+        return jwt_paylod["jti"] in BLOCKLIST
+
+    @jwt.revoked_token_loader
+    def revoked_token_callback(jwt_header, jwt_payload):
+        return (
+            jsonify(
+                {"description": "The token has been revoked", "error": "token_revoked"}
+            ),
+            401,
+        )
 
     @jwt.expired_token_loader
     def expired_token_callback(error):
