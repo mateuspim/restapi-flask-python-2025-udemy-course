@@ -21,7 +21,7 @@ class Store(MethodView):
         store = StoreModel.query.get_or_404(store_id)
         return store
 
-    @jwt_required()
+    @jwt_required(fresh=True)
     def delete(self, store_id):
         store = StoreModel.query.get_or_404(store_id)
         db.session.delete(store)
@@ -36,7 +36,7 @@ class StoreList(MethodView):
     def get(self):
         return StoreModel.query.all()
 
-    @jwt_required()
+    @jwt_required(fresh=True)
     @blp.arguments(StoreSchema)
     @blp.response(201, StoreSchema)
     def post(self, store_data):
