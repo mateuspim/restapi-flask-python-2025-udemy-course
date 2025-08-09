@@ -11,6 +11,13 @@ def get_stores():
     return {"stores": list(stores.values())}
 
 
+@app.get("/store/<string:store_id>")
+def get_store(store_id):
+    if store_id in stores:
+        return stores[store_id]
+    abort(404, message="Store not found")
+
+
 @app.post("/store")
 def create_store():
     store_data = request.get_json()
@@ -30,6 +37,26 @@ def create_store():
     stores[store_id] = store
 
     return store, 201
+
+
+@app.delete("store/<string:store_id>")
+def delete_store(store_id):
+    if store_id in stores:
+        del stores[store_id]
+        return {"message": "Store deleted."}
+    abort(404, message="Store not found")
+
+
+@app.get("/item")
+def get_all_items():
+    return {"items": list(items.values())}
+
+
+@app.get("/item/<string:item_id>")
+def get_item(item_id):
+    if item_id in items:
+        return items[item_id]
+    abort(404, message="Item not found")
 
 
 @app.post("/item")
@@ -62,25 +89,6 @@ def create_item():
     return item, 201
 
 
-@app.get("/item")
-def get_all_items():
-    return {"items": list(items.values())}
-
-
-@app.get("/store/<string:store_id>")
-def get_store(store_id):
-    if store_id in stores:
-        return stores[store_id]
-    abort(404, message="Store not found")
-
-
-@app.get("/item/<string:item_id>")
-def get_item(item_id):
-    if item_id in items:
-        return items[item_id]
-    abort(404, message="Item not found")
-
-
 @app.put("/item/<string:item_id>")
 def update_item(item_id):
     item_data = request.get_json()
@@ -105,11 +113,3 @@ def delete_item(item_id):
         del items[item_id]
         return {"message": "Item deleted."}
     abort(404, message="Item not found")
-
-
-@app.delete("store/<string:store_id>")
-def delete_store(store_id):
-    if store_id in stores:
-        del stores[store_id]
-        return {"message": "Store deleted."}
-    abort(404, message="Store not found")
