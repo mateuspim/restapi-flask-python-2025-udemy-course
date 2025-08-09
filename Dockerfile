@@ -28,4 +28,4 @@ ENTRYPOINT []
 
 WORKDIR /app
 
-CMD ["flask", "--app", "app", "run", "--host", "0.0.0.0"]
+CMD ["gunicorn", "--bind", "0.0.0.0:80", "app:create_app()"]
