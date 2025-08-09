@@ -1,7 +1,9 @@
 import os
+import secrets
 
 from flask import Flask
 from flask_smorest import Api
+from flask_jwt_extended import JWTManager
 
 from db import db
 import models
@@ -33,6 +35,11 @@ def create_app(db_url=None):
         db.create_all()
 
     api = Api(app)
+
+    app.config["JWT_SECRET_KEY"] = os.getenv(
+        "JWT_SECRET_KEY", secrets.SystemRandom().getrandbits(128)
+    )
+    jwt = JWTManager(app)
 
     api.register_blueprint(ItemBlueprint)
     api.register_blueprint(StoreBlueprint)
