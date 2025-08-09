@@ -39,7 +39,7 @@ def create_store():
     return store, 201
 
 
-@app.delete("store/<string:store_id>")
+@app.delete("/store/<string:store_id>")
 def delete_store(store_id):
     if store_id in stores:
         del stores[store_id]
