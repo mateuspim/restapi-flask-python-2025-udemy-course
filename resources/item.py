@@ -5,7 +5,7 @@ from flask_smorest import Blueprint, abort
 from sqlalchemy.exc import SQLAlchemyError
 
 from db import db
-from models import ItemModel
+from models import ItemModel, StoreModel
 from schemas import ItemSchema, ItemUpdateSchema
 
 blp = Blueprint("Items", __name__, description="Operations on items")
@@ -33,10 +33,10 @@ class item(MethodView):
             item.name = item_data["name"]
         else:
             item = ItemModel(id=item_id, **item_data)
-        
+
         db.session.add(item)
         db.session.commit()
-        
+
         return item
 
 
@@ -50,6 +50,8 @@ class ItemList(MethodView):
     @blp.response(201, ItemSchema)
     def post(self, item_data):
         item = ItemModel(**item_data)
+        if not StoreModel.query.get(item_data["store_id"]):
+            abort(404, message="Store not found.")
 
         try:
             db.session.add(item)
