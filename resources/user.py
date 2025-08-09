@@ -14,7 +14,6 @@ blp = Blueprint("Users", __name__, description="Operation on users")
 
 @blp.route("/register")
 class UserRegister(MethodView):
-    @jwt_required()
     @blp.arguments(UserSchema)
     def post(self, user_data):
         if UserModel.query.filter(UserModel.username == user_data["username"]).first():
@@ -49,7 +48,6 @@ class User(MethodView):
 
 @blp.route("/login")
 class UserLogin(MethodView):
-    @jwt_required()
     @blp.arguments(UserSchema)
     def post(self, user_data):
         user = UserModel.query.filter(
