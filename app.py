@@ -105,3 +105,11 @@ def delete_item(item_id):
         del items[item_id]
         return {"message": "Item deleted."}
     abort(404, message="Item not found")
+
+
+@app.delete("store/<string:store_id>")
+def delete_store(store_id):
+    if store_id in stores:
+        del stores[store_id]
+        return {"message": "Store deleted."}
+    abort(404, message="Store not found")
