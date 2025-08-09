@@ -5,8 +5,11 @@ services:
 
     # Host the Flask application on port 5000
     ports:
-      - "5000:5000"
-
+      - "5000:80"
+    depends_on:
+      - db
+    env_file:
+      - ./.env
     develop:
       watch:
         # Sync the working directory with the `/app` directory in the container
@@ -21,3 +24,22 @@ services:
         # Rebuild the image if dependencies change by checking uv.lock
         - action: rebuild
           path: ./uv.lock
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flask
+      # POSTGRES_USER: postgres   # optional; default is postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $POSTGRES_DB -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
