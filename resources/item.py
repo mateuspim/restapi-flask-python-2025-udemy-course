@@ -42,7 +42,7 @@ class ItemList(MethodView):
         return items.values()
 
     @blp.arguments(ItemSchema)
-    @blp.response(200, ItemSchema)
+    @blp.response(201, ItemSchema)
     def post(self, item_data):
         for item in items.values():
             if (
