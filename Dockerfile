@@ -26,7 +26,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 # Reset the entrypoint, don't invoke `uv`
 ENTRYPOINT []
 
-#Expose port 5000 for Flask APP
-EXPOSE 5000
-
 CMD ["flask", "--app", "app/app", "run", "--host", "0.0.0.0"]
