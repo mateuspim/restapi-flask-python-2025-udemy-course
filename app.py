@@ -79,3 +79,11 @@ def get_item(item_id):
     if item_id in items:
         return items[item_id]
     abort(404, message="Item not found")
+
+
+@app.delete("/item/<string:item_id>")
+def delete_item(item_id):
+    if item_id in items:
+        del items[item_id]
+        return {"message": "Item deleted."}
+    abort(404, message="Item not found")
